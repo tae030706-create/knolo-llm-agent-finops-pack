@@ -1,0 +1,22 @@
+name: Verify Knolo Pack & Receipts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install published @knolo/cli, @knolo/box, @knolo/mcp
+        run: npm install --no-audit --no-fund
+      - name: Run full pack, compose/attest, MCP stdio, receipt & tamper verification
+        run: npm test
+      - name: Confirm git tree stayed clean
+        run: git diff --exit-code

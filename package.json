@@ -1,0 +1,17 @@
+{
+  "name": "knolo-llm-agent-finops-pack",
+  "version": "1.0.0",
+  "description": "Apache-2.0 composable two-pack Knolo Knowledge Image for LLM Agent FinOps, Prompt-Cache Economics, and Provider Failover Governance with verifiable receipts and tamper proofs.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node verify.mjs",
+    "verify": "node verify.mjs"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.4",
+    "@knolo/cli": "6.2.13",
+    "@knolo/mcp": "0.2.6"
+  }
+}
